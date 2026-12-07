@@ -21,7 +21,7 @@ first Update after a launcher change can run the old steps.
 
 **Updating:** Stop the app, click **Update**, then **Start**. The footer should show
 1.0.15. If it does not, fully restart Pinokio and run **Update** again. Update downloads
-the new Cover PyTorch build (about 2–3 GB) once on NVIDIA machines.
+the new Cover PyTorch build (a few GB) once on NVIDIA machines.
 
 **Full details:** https://github.com/deadjoe/yue2_groove/releases/tag/v1.0.15
 
