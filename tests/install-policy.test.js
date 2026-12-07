@@ -29,6 +29,22 @@ for (const platform of ['darwin', 'linux', 'win32']) {
   })
 }
 
+test('the app environment takes package pins only from the app override files', () => {
+  // A launcher-side pin (e.g. the old huggingface-hub==0.36.2 after the Gradio repair)
+  // silently undoes the app's own policy when the app moves on (Transformers 5 needs Hub 1.x).
+  for (const platform of ['darwin', 'linux', 'win32']) for (const script of [install, update]) {
+    for (const step of script.run) {
+      if (step.params?.venv !== 'env') continue
+      const messages = [].concat(step.params.message ?? []).map(m => render(m, platform))
+      for (const message of messages) {
+        if (!/uv pip install/.test(message)) continue
+        assert.match(message, /--overrides overrides\//, message)
+        assert.doesNotMatch(message, /["\s][\w.-]+==[\d.]+/, message)
+      }
+    }
+  }
+})
+
 test('CUDA Torch repair never runs on macOS', () => {
   for (const step of torch.run) assert.equal(render(step.when, 'darwin'), 'false')
 })
