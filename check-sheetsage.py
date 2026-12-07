@@ -7,7 +7,7 @@ from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--flavor", choices=("cu126", "cpu", "pypi"), required=True)
+    parser.add_argument("--flavor", choices=("cu128", "cpu", "pypi"), required=True)
     args = parser.parse_args()
     expected_env = Path(__file__).resolve().parent / "app" / ".venv-sheetsage2"
     if Path(sys.prefix).resolve() != expected_env.resolve():

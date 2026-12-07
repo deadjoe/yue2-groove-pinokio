@@ -19,8 +19,11 @@ function step(when, flavor, index, suffix) {
 }
 module.exports = {
   run: [
+    // CUDA 12.8, the same CUDA as the main app's torch (torch.js): its builds include
+    // Blackwell (RTX 50 series, sm_120), which cu126 lacks ("no kernel image is available"),
+    // and cover the same GPUs as the main app, so every card that generates songs runs Cover.
     step("{{(platform === 'linux' || platform === 'win32') && gpu === 'nvidia'}}",
-      "cu126", "https://download.pytorch.org/whl/cu126", "+cu126"),
+      "cu128", "https://download.pytorch.org/whl/cu128", "+cu128"),
     step("{{(platform === 'linux' || platform === 'win32') && gpu !== 'nvidia'}}",
       "cpu", "https://download.pytorch.org/whl/cpu", "+cpu"),
     step("{{platform === 'darwin'}}", "pypi", "https://pypi.org/simple", "")

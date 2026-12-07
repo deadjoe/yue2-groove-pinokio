@@ -8,6 +8,23 @@ feature listed here is missing): quit Pinokio completely, open it again, and cli
 once more.  Pinokio keeps the update steps it loaded at launch until it is restarted, so the
 first Update after a launcher change can run the old steps.
 
+## 1.0.15 — 2026-12-08
+
+**Cover on RTX 50 series, and downloads from the Library**
+
+- Fix Cover failing on RTX 50 series (Blackwell) cards with "CUDA error: no kernel image is
+  available for execution on the device". The Cover environment now uses the same CUDA 12.8
+  build of PyTorch as song generation, so every card that can generate songs can also run
+  Cover. **Update** repairs an existing Cover environment in place; no Reset is needed.
+- 04 // LIBRARY: a new **FLAC** button next to the player saves the song's audio file,
+  named after the work.
+
+**Updating:** Stop the app, click **Update**, then **Start**. The footer should show
+1.0.15. If it does not, fully restart Pinokio and run **Update** again. Update downloads
+the new Cover PyTorch build (about 2–3 GB) once on NVIDIA machines.
+
+**Full details:** https://github.com/deadjoe/yue2_groove/releases/tag/v1.0.15
+
 ## 1.0.14 — 2026-12-08
 
 **Fix: Update failed with "transformers==5.24.1 depends on Python>=3.11"**

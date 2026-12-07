@@ -60,12 +60,12 @@ test('SheetSage2 venv checks import torchaudio, not just torch', () => {
   }
 })
 
-test('CPU-only machines do not get the cu126 SheetSage2 torch', () => {
+test('CPU-only machines do not get the CUDA SheetSage2 torch', () => {
   const steps = sheetsage.run.filter(s =>
     String(s.params?.message).includes('download.pytorch.org/whl'))
   for (const step of steps) {
     const message = String(step.params.message)
-    if (message.includes('cu126')) {
+    if (message.includes('/whl/cu')) {
       assert.equal(render(step.when, 'win32', 'nvidia'), 'true')
       assert.equal(render(step.when, 'win32', 'cpu'), 'false')
       assert.equal(render(step.when, 'linux', 'cpu'), 'false')
@@ -74,6 +74,20 @@ test('CPU-only machines do not get the cu126 SheetSage2 torch', () => {
       assert.equal(render(step.when, 'win32', 'cpu'), 'true')
       assert.equal(render(step.when, 'darwin', 'cpu'), 'false')
     }
+  }
+})
+
+test('NVIDIA Cover torch uses the main app CUDA build (Blackwell, issue #4)', () => {
+  // cu126 builds have no sm_120 kernels: RTX 50 cards failed Cover with
+  // "no kernel image is available". The Cover CUDA must match torch.js's.
+  const appCuda = new Set(torch.run.map(s => String(s.params.message).match(/whl\/(cu\d+)/)?.[1]).filter(Boolean))
+  assert.deepEqual([...appCuda], ['cu128'])
+  for (const platform of ['linux', 'win32']) {
+    const [step] = sheetsage.run.filter(s => render(s.when, platform, 'nvidia') === 'true')
+    const command = render(step.params.message, platform, 'nvidia')
+    assert.ok(command.includes('torch==2.8.0+cu128 torchaudio==2.8.0+cu128'))
+    assert.ok(command.includes('--index-url https://download.pytorch.org/whl/cu128'))
+    assert.ok(command.endsWith('--flavor cu128'))
   }
 })
 
@@ -93,7 +107,7 @@ for (const platform of ['darwin', 'linux', 'win32']) {
         assert.match(install, /^uv --no-config pip install /)
         assert.ok(install.includes(`--python "${python}"`))
       }
-      const suffix = platform === 'darwin' ? '' : gpu === 'nvidia' ? '+cu126' : '+cpu'
+      const suffix = platform === 'darwin' ? '' : gpu === 'nvidia' ? '+cu128' : '+cpu'
       assert.ok(parts[0].includes(`torch==2.8.0${suffix} torchaudio==2.8.0${suffix}`))
       assert.match(parts[1], /-r models\/SheetSage2\/requirements.txt$/)
       assert.ok(parts[2].startsWith(`"${python}" ../check-sheetsage.py --flavor `))
