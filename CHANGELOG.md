@@ -8,14 +8,31 @@ feature listed here is missing): quit Pinokio completely, open it again, and cli
 once more.  Pinokio keeps the update steps it loaded at launch until it is restarted, so the
 first Update after a launcher change can run the old steps.
 
+## 1.0.14 — 2026-12-08
+
+**Fix: Update failed with "transformers==5.24.1 depends on Python>=3.11"**
+
+- 1.0.13 asked for Transformers 5.24.1, which needs Python 3.11 or newer, but the app's
+  Pinokio environment is Python 3.10, so **Update** stopped with a dependency error. Nothing
+  was changed by that failed step: the app kept working on its previous packages.
+- Python 3.10 now gets Transformers 5.20.2, the newest release that still supports it. It
+  has no known security advisories, and in our checks its output was identical to the old
+  version's.
+
+**Updating:** Stop the app, click **Update**, then **Start**. No Reset is required. If the
+footer still shows an older version, fully restart Pinokio and run **Update** again.
+
+**Full details:** https://github.com/deadjoe/yue2_groove/releases/tag/v1.0.14
+
 ## 1.0.13 — 2026-12-07
 
 **Transformers 5 dependency update**
 
-- The music engine now runs on Transformers 5.24.1 with Hugging Face Hub 1.33.0 instead of
-  Transformers 4.57.6. This clears the known security advisories against the old version.
+- The music engine now runs on Transformers 5 (5.20.2 on Pinokio's Python 3.10, see 1.0.14)
+  with Hugging Face Hub 1.33.0 instead of Transformers 4.57.6. This clears the known
+  security advisories against the old version.
   Songs are unchanged: the same request and seed give the same audio file, byte for byte
-  (checked with the official weights on Apple silicon).
+  (checked with the official weights on Apple silicon under 5.24.1; on a test model under 5.20.2).
 - Accelerate is no longer installed; the app never used it.
 - Install no longer pins Hugging Face Hub on its own after the Gradio repair; the app's
   override file decides the version, so Install and Update always agree.
