@@ -49,6 +49,8 @@ module.exports = {
     },
 
     // Repair Gradio assets using the app requirement, never an independent latest version.
+    // The app's override file pins every shared package (Transformers, Hugging Face Hub, ...),
+    // so no package is pinned here: a second pin would drift from the app's.
     {
       method: "shell.run",
       params: {
@@ -56,7 +58,6 @@ module.exports = {
         path: "app",
         message: [
           "uv pip install --reinstall-package gradio -e . --overrides {{platform === 'darwin' ? 'overrides/macos.txt' : 'overrides/linux.txt'}}",
-          "uv pip install \"huggingface-hub==0.36.2\"",
           "python -c \"from pathlib import Path; import gradio; p=Path(gradio.__file__).parent/'templates'/'frontend'/'index.html'; assert p.is_file(), p\""
         ]
       }
