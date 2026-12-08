@@ -14,16 +14,56 @@ first Update after a launcher change can run the old steps.
 
 - 01 // GENERATE has a new **INSTRUMENTAL** checkbox next to the seed. It runs YuE2's
   official recipe in one click: YuE2 writes the score, the vocal melody moves to the
-  instrument part, and the song is rendered from that score. Lyrics may be empty or
-  section tags only (`[Intro]`, `[Verse]` …); voice words in the style are left out.
-- **Not a guarantee.** Vocals become rarer, not impossible. In our blind test 5 of 12 styles
-  still had a voice (8 of 12 with the old "no vocals" prompt). Ambient pads, EDM and
-  epic-trailer styles are the most likely to keep one. If a take still sings, try another
-  seed, or CFG SCALE 1.5.
+  instrument part, and the song is rendered from that score.
+
+**Before you use it**
+
+- **Not a guarantee.** Vocals become rarer, not impossible. Listen to every take.
+- If a take still sings, try another seed first, then **CFG SCALE 1.5**. CFG is not on by
+  default because it uses more GPU memory, so 8 GB cards get shorter songs.
+- Ambient pads, EDM, epic/trailer, choral-sounding orchestral and synth pop styles keep a
+  voice most often.
+- LYRICS: empty, or section tags only (`[Intro]`, `[Verse]`, `[Chorus]` …). Lyrics with
+  words are refused; untick INSTRUMENTAL to sing them. Plan mode must be FULL or MELODY.
+- Voice words in STYLE ("female vocals", a sung language) are removed for you. Describe
+  instruments, genre, mood and tempo.
+
+**How it was tested** (blind, 60 s clips, GGUF engine, Apple M1 Max)
+
+Round 1, 12 styles, same seed: plain "no vocals" prompt vs INSTRUMENTAL.
+
+| Style | Plain prompt | INSTRUMENTAL |
+|---|---|---|
+| warm solo piano | vocal | **clean** |
+| cinematic orchestral | vocal | vocal |
+| lo-fi hip hop | clean | clean |
+| upbeat synth pop | vocal | vocal |
+| acoustic folk | clean | clean |
+| Chinese pop ballad | vocal | **clean** |
+| smooth jazz | clean | clean |
+| ambient soundscape | vocal | vocal |
+| hard rock | clean | clean |
+| EDM progressive house | vocal | vocal |
+| bossa nova | vocal | **clean** |
+| epic trailer | vocal | vocal |
+| **Clips with a voice** | **8 / 12** | **5 / 12** |
+
+Round 2, the 5 styles that still had a voice × 2 new seeds:
+
+| Variant | Clips with a voice |
+|---|---|
+| INSTRUMENTAL as shipped | 7 / 10 |
+| + CFG 1.5 | **5 / 10** (cleaned 2 synth-pop takes, none worse) |
+| Positive wording, no voice words | 7 / 10 |
+| Positive wording + CFG 1.5 | 8 / 10 |
+
+Ambient, EDM and epic trailer kept a voice in every variant. These are small samples from
+one listener: read them as direction. Per-take tables are in the release notes.
 
 **Updating:** Stop the app, click **Update**, then **Start**. The footer should show
-1.0.16. If it does not, fully restart Pinokio and run **Update** again. Nothing new is
-downloaded: no new models and no dependency changes.
+1.0.16 and 01 // GENERATE should have the INSTRUMENTAL checkbox. If not, fully restart
+Pinokio and run **Update** again. Nothing new is downloaded: no new models and no
+dependency changes.
 
 **Full details:** https://github.com/deadjoe/yue2_groove/releases/tag/v1.0.16
 
