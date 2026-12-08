@@ -8,6 +8,25 @@ feature listed here is missing): quit Pinokio completely, open it again, and cli
 once more.  Pinokio keeps the update steps it loaded at launch until it is restarted, so the
 first Update after a launcher change can run the old steps.
 
+## 1.0.16 — 2026-12-08
+
+**INSTRUMENTAL: songs without vocals (best effort)**
+
+- 01 // GENERATE has a new **INSTRUMENTAL** checkbox next to the seed. It runs YuE2's
+  official recipe in one click: YuE2 writes the score, the vocal melody moves to the
+  instrument part, and the song is rendered from that score. Lyrics may be empty or
+  section tags only (`[Intro]`, `[Verse]` …); voice words in the style are left out.
+- **Not a guarantee.** Vocals become rarer, not impossible. In our blind test 5 of 12 styles
+  still had a voice (8 of 12 with the old "no vocals" prompt). Ambient pads, EDM and
+  epic-trailer styles are the most likely to keep one. If a take still sings, try another
+  seed, or CFG SCALE 1.5.
+
+**Updating:** Stop the app, click **Update**, then **Start**. The footer should show
+1.0.16. If it does not, fully restart Pinokio and run **Update** again. Nothing new is
+downloaded: no new models and no dependency changes.
+
+**Full details:** https://github.com/deadjoe/yue2_groove/releases/tag/v1.0.16
+
 ## 1.0.15 — 2026-12-08
 
 **Cover on RTX 50 series, and downloads from the Library**
