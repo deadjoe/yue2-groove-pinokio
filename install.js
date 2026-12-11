@@ -87,15 +87,15 @@ module.exports = {
       }
     },
 
-    // SheetSage2 is pinned: from e8b16e3e (2026-09-22) its remote code does not load from a
-    // local directory under transformers 4.45 (FileNotFoundError: chord_spelling_sheetsage2.py).
-    // Keep the revision in step with update.js.
+    // SheetSage2 is pinned to the revision groove is tested with: fc5537d1 (2026-12-08).
+    // e8b16e3e..b83c3d79 did not load from a local directory under transformers 4.45
+    // (groove issue #14). Keep the revision in step with update.js and the app's docs.
     {
       method: "hf.download",
       params: {
         path: "app",
         _: ["m-a-p/SheetSage2"],
-        revision: "24154de28aa6ca3539ae9d87b13364cae2ba2ca2",
+        revision: "fc5537d158e6045d5f45b3410c831fce638ca4c1",
         "local-dir": "models/SheetSage2"
       }
     },
