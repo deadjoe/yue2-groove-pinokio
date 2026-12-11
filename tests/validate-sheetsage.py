@@ -16,7 +16,7 @@ import tempfile
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = "24154de28aa6ca3539ae9d87b13364cae2ba2ca2"
+REVISION = "fc5537d158e6045d5f45b3410c831fce638ca4c1"
 
 
 def run(args, cwd, env, expect_ok=True):

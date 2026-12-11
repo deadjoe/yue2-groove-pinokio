@@ -8,6 +8,34 @@ feature listed here is missing): quit Pinokio completely, open it again, and cli
 once more.  Pinokio keeps the update steps it loaded at launch until it is restarted, so the
 first Update after a launcher change can run the old steps.
 
+## 1.0.18 — 2026-12-11
+
+**INSTRUMENTAL COVER: turn a cover into an instrumental**
+
+- 02 // COVER has a new **INSTRUMENTAL COVER** checkbox next to GENERATE COVER. Transcribe
+  your song, tick it, type a STYLE and press GENERATE COVER: the melody of your song moves to
+  the instruments and the cover is rendered without the vocal line. Nothing new is composed.
+- LYRICS: empty, or section tags only (`[Verse]`, `[Chorus]` …). Lyrics with words are
+  refused; untick the box to sing them.
+- **Not a guarantee**, same as INSTRUMENTAL in 01 // GENERATE: vocals become rarer, not
+  impossible. Listen to every take; if one still sings, try another seed, then CFG SCALE 1.5.
+
+**Cover transcription uses the latest SheetSage2**
+
+- Update moves SheetSage2 to its newest version (2026-12-08). Melodies come out the same as
+  before; chord names in FULL SCORE transcriptions are now written in the song's key (for
+  example `Bb` and `Eb` instead of `A#` and `D#`).
+- Only small files are downloaded: the SheetSage2 and MERT weights did not change.
+
+**Fixes**
+
+- MELODY VOICES (both / Vocal / Ins) now works on the default MELODY // VOCAL+INST
+  transcription; before, it was ignored there. Choosing a voice the score does not have
+  (Ins on a MELODY // VOCAL transcription) now says so instead of making a silent cover.
+- INSTRUMENTAL no longer writes "Instrumental" twice when your STYLE already contains it.
+
+(1.0.17 was a behind-the-scenes release: nothing changed in the app.)
+
 ## 1.0.16 — 2026-12-08
 
 **INSTRUMENTAL: songs without vocals (best effort)**

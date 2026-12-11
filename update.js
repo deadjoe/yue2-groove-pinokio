@@ -58,16 +58,16 @@ module.exports = {
         }
       }
     },
-    // Put SheetSage2 on the revision install.js pins (a no-op when already there). Repairs
-    // installs from 2026-09-22 on, whose later revision fails Cover with
-    // FileNotFoundError: chord_spelling_sheetsage2.py; the module cache needs no cleanup.
+    // Put SheetSage2 on the revision install.js pins (a no-op when already there). Only the
+    // remote code and config change between pins; the weights (model.safetensors) are the same
+    // file, so the move is a small download. transformers refreshes its module cache itself.
     {
       when: "{{exists('app/.venv-sheetsage2')}}",
       method: "hf.download",
       params: {
         path: "app",
         _: ["m-a-p/SheetSage2"],
-        revision: "24154de28aa6ca3539ae9d87b13364cae2ba2ca2",
+        revision: "fc5537d158e6045d5f45b3410c831fce638ca4c1",
         "local-dir": "models/SheetSage2"
       }
     },
