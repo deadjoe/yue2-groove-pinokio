@@ -171,7 +171,7 @@ module.exports = {
     {
       method: "notify",
       params: {
-        html: "<b>Install finished.</b><br/>Full app ready: YuE2 generation <b>and</b> SheetSage2 Cover (dual venv), plus the optional GGUF engine for cards under 16 GB (used automatically when it fits; a different take for the same seed).<br/>YuE2 / SheetSage2 / MERT weights are <b>CC BY-NC 4.0</b> (non-commercial).<br/>SheetSage2 and its MERT-v2-FullSong base are downloaded; Cover needs no network.<br/>Click <b>Start</b> — UI opens in the SONG view."
+        html: "<b>Install finished.</b><br/>Full app ready: YuE2 generation <b>and</b> SheetSage2 Cover (dual venv), plus the GGUF engine, used automatically on Apple Silicon and on cards under 16 GB (a different take for the same seed).<br/>YuE2 / SheetSage2 / MERT weights are <b>CC BY-NC 4.0</b> (non-commercial).<br/>SheetSage2 and its MERT-v2-FullSong base are downloaded; Cover needs no network.<br/>Click <b>Start</b> — UI opens in the SONG view."
       }
     }
   ]

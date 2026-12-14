@@ -8,6 +8,27 @@ feature listed here is missing): quit Pinokio completely, open it again, and cli
 once more.  Pinokio keeps the update steps it loaded at launch until it is restarted, so the
 first Update after a launcher change can run the old steps.
 
+## 1.0.20 — 2026-12-15
+
+**Macs make songs about twice as fast**
+
+- On a Mac with Apple Silicon, songs are now made with the GGUF engine (the same YuE2 model,
+  8-bit, through yue2.cpp on Metal) instead of PyTorch. On an M1 Max, 24 full songs took
+  113 minutes instead of 246 for the same amount of music, 2.2× faster.
+- Quality: in a blind listening test of 20 song pairs, the GGUF take was preferred 7 times
+  and the PyTorch take 4 times; the rest were ties or both needed another try. Both engines
+  showed the same kinds of problems. A seed gives a different take than it did on PyTorch.
+- The first song after Update prepares the GGUF files from the weights already on disk:
+  about a minute and 4.3 GB of extra disk, no download, once.
+- Want PyTorch back? Choose BACKEND → **torch** in the Settings rail; the choice is kept. If you
+  picked a BACKEND yourself before, that choice is kept too.
+- If you saved VAE → LEGACY or CUSTOM, or a DEVICE, in the Settings rail, the app keeps using
+  PyTorch, because the GGUF engine supports only the standard VAE.
+- NVIDIA cards and Windows: nothing changes.
+
+**Lyric timing works with the GGUF engine.** Groove's lyric timing (used by apps built on
+groove for lyrics in videos) now also times songs made with the GGUF engine.
+
 ## 1.0.18 — 2026-12-11
 
 **INSTRUMENTAL COVER: turn a cover into an instrumental**
@@ -34,7 +55,8 @@ first Update after a launcher change can run the old steps.
   (Ins on a MELODY // VOCAL transcription) now says so instead of making a silent cover.
 - INSTRUMENTAL no longer writes "Instrumental" twice when your STYLE already contains it.
 
-(1.0.17 was a behind-the-scenes release: nothing changed in the app.)
+(1.0.19 was released earlier the same day without the saved-settings fix; Update brings 1.0.20.
+1.0.17 was a behind-the-scenes release: nothing changed in the app.)
 
 ## 1.0.16 — 2026-12-08
 
