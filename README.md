@@ -48,7 +48,7 @@ Install declares `requires.bundle = "ai"`. Pinokio installs its AI setup preset 
 
 ### Hardware
 
-- **macOS — tested.** Apple Silicon with **≥ 32 GB** unified memory. This is the platform the app and this launcher are developed and tested on (two 64 GB machines, M1 Max and M4 Pro). Since groove 1.0.19 songs are made with the **GGUF engine** below by default, 2.2× faster than PyTorch on an M1 Max; 16–24 GB Macs have not been tested.
+- **macOS — tested.** Apple Silicon with **≥ 32 GB** unified memory. This is the platform the app and this launcher are developed and tested on (two 64 GB machines, M1 Max and M4 Pro). Since groove 1.0.20 songs are made with the **GGUF engine** below by default, 2.2× faster than PyTorch on an M1 Max; 16–24 GB Macs have not been tested.
 - **Linux + NVIDIA — validated end-to-end, two sessions.** GPU with BF16 and **≥ 24 GB** VRAM is YuE2 upstream's recommended configuration; the app was validated on NVIDIA L4 hosts (generation, Cover, memory budgets, FP8, cross-host reproducibility — see the app's [LINUX_CUDA.md](https://github.com/deadjoe/yue2_groove/blob/main/docs/LINUX_CUDA.md)). A full-length song peaks at about 10.5–10.8 GiB; a **16 GB memory budget** completed the same song **bit-identical** to the 24 GB run and also the longest song the app can produce (11.6 GiB); a **12 GB budget** runs the unquantized model at CFG 1.0 (9.6 GiB) or for songs up to a few minutes. No physical 16 GB or 12 GB card has been tested — these are allocation caps on an L4. Install puts the CUDA (cu128) torch build into the groove venv via `torch.js` and fails if `torch.cuda.is_available()` is still false.
 - **Windows + NVIDIA — best effort, now with a path that fits the card.** Install, launch and Cover were verified on Windows 11 (RTX 2070 8 GB); song generation on Windows runs through the **GGUF engine** below (yue2.cpp brings its own FlashAttention, which PyTorch's Windows build lacks), validated on Linux, macOS and that Windows machine (a full-length song on the RTX 2070, 4:51 of audio in 6 minutes, 6.1 GB of graphics memory at peak). A card under 16 GB, or an NVIDIA card next to a CPU-only torch, gets the GGUF engine automatically once its binaries are installed (Install / Update do that).
 
@@ -68,7 +68,7 @@ reference configuration does not fit:
 - **What it gives:** a full-length CFG 1.5 song at a **peak of 8.2 GB** (measured on an RTX A4000),
   2.5–6× faster AR stage, no FP8 penalty; 8 GB cards get a context cap automatically (songs up to
   ~4.9 min). Details, limits and provenance: [docs/GGUF_ENGINE.md](https://github.com/deadjoe/yue2_groove/blob/main/docs/GGUF_ENGINE.md).
-- **Selection:** automatic on Apple Silicon (since 1.0.19) and on a CUDA card under 16 GB (or an
+- **Selection:** automatic on Apple Silicon (since 1.0.20) and on a CUDA card under 16 GB (or an
   NVIDIA card torch cannot see); never on a card of 16 GB or more. BACKEND in the Settings rail
   switches by hand either way, and a choice made there is kept. The GGUF
   files are prepared from the weights already on disk on the first GGUF generation (about a minute,
