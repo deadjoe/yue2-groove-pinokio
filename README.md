@@ -80,8 +80,13 @@ unquantized model at CFG 1.0 or for shorter songs), **QUANTIZATION = fp8** (RTX 
 
 ## License notice
 
-YuE2 / SheetSage2 / MERT **model weights** are **CC BY-NC 4.0 (non-commercial)** from their respective authors.  
-This launcher and `yue2_groove` UI code are Apache-2.0. By installing you agree to use the weights only for non-commercial purposes.
+YuE2 / SheetSage2 / MERT **model weights** are **CC BY-NC 4.0** from their respective authors.
+YuE2 adds a [permission for individual creators](https://github.com/multimodal-art-projection/YuE/blob/main/MODEL_LICENSE):
+people creating in an individual capacity may publish and sell the songs they generate, subject to its
+responsible-use conditions. Companies need a commercial license from the YuE2 project. That permission
+does not name SheetSage2 or MERT (Cover).
+
+This launcher and `yue2_groove` UI code are Apache-2.0. By installing you agree to the licenses of the weights.
 
 ## Install via Pinokio
 
