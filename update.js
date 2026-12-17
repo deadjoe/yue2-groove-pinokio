@@ -77,13 +77,14 @@ module.exports = {
       params: { uri: "sheetsage.js" }
     },
     // Existing installs: fetch the pinned MERT-v2-FullSong snapshot (cache hit = instant).
+    // One file at a time on Windows: see install.js (WinError 1314).
     {
       when: "{{exists('app/.venv-sheetsage2') && exists('app/models/SheetSage2/config.json')}}",
       method: "shell.run",
       params: {
         venv: ".venv-sheetsage2",
         path: "app",
-        message: "python -c \"import json; from huggingface_hub import snapshot_download; c=json.load(open('models/SheetSage2/config.json', encoding='utf-8')); print(snapshot_download(c['base_model_name_or_path'], revision=c['base_model_revision']))\""
+        message: "python -c \"import json; from huggingface_hub import snapshot_download; c=json.load(open('models/SheetSage2/config.json', encoding='utf-8')); print(snapshot_download(c['base_model_name_or_path'], revision=c['base_model_revision'], max_workers={{platform === 'win32' ? 1 : 8}}))\""
       }
     },
     {

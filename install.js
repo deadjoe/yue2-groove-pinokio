@@ -106,12 +106,15 @@ module.exports = {
     // SheetSage2 is an adapter on MERT-v2-FullSong, pinned to one commit in its
     // config.json. Fetch that exact snapshot into the HF cache now so Cover never
     // needs huggingface.co at run time (the adapter looks it up by commit hash).
+    // Windows downloads one file at a time, here and for YuE2 below: without the right to create
+    // symbolic links, huggingface_hub (before 1.33) can fail with WinError 1314 when several
+    // files finish while it is still finding out that it has to copy instead.
     {
       method: "shell.run",
       params: {
         venv: ".venv-sheetsage2",
         path: "app",
-        message: "python -c \"import json; from huggingface_hub import snapshot_download; c=json.load(open('models/SheetSage2/config.json', encoding='utf-8')); print(snapshot_download(c['base_model_name_or_path'], revision=c['base_model_revision']))\""
+        message: "python -c \"import json; from huggingface_hub import snapshot_download; c=json.load(open('models/SheetSage2/config.json', encoding='utf-8')); print(snapshot_download(c['base_model_name_or_path'], revision=c['base_model_revision'], max_workers={{platform === 'win32' ? 1 : 8}}))\""
       }
     },
 
@@ -119,14 +122,16 @@ module.exports = {
       method: "hf.download",
       params: {
         path: "app",
-        _: ["m-a-p/YuE2-3B"]
+        _: ["m-a-p/YuE2-3B"],
+        "max-workers": "{{platform === 'win32' ? 1 : 8}}"
       }
     },
     {
       method: "hf.download",
       params: {
         path: "app",
-        _: ["m-a-p/YuE2-Vae"]
+        _: ["m-a-p/YuE2-Vae"],
+        "max-workers": "{{platform === 'win32' ? 1 : 8}}"
       }
     },
 
