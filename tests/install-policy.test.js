@@ -128,3 +128,16 @@ test('Install and Update both repair SheetSage2 after downloading its pinned req
     }
   }
 })
+
+test('Windows downloads into the Hugging Face cache one file at a time', () => {
+  // Parallel downloads race huggingface_hub's symlink check and fail with WinError 1314.
+  for (const [platform, workers] of [['win32', '1'], ['darwin', '8'], ['linux', '8']]) {
+    for (const script of [install, update]) {
+      const step = script.run.find(s => String(s.params?.message).includes('snapshot_download('))
+      assert.ok(render(step.params.message, platform).endsWith(`max_workers=${workers}))"`))
+    }
+    const cached = install.run.filter(s => s.method === 'hf.download' && !s.params['local-dir'])
+    assert.equal(cached.length, 2)
+    for (const step of cached) assert.equal(render(step.params['max-workers'], platform), workers)
+  }
+})

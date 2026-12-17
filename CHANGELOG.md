@@ -8,6 +8,23 @@ feature listed here is missing): quit Pinokio completely, open it again, and cli
 once more.  Pinokio keeps the update steps it loaded at launch until it is restarted, so the
 first Update after a launcher change can run the old steps.
 
+## 1.0.21 — 2026-12-17
+
+**Songs take about half the time with the GGUF engine**
+
+- For Macs with Apple Silicon, NVIDIA cards under 16 GB, and anyone who picked BACKEND → **gguf**.
+  The last and longest step, turning the finished performance into audio, is about 2.6 times
+  faster. On an M1 Max a 4:42 song took 5:48 instead of 12:56; on an RTX 2070 8 GB a minute of
+  music takes about 40 seconds instead of 72.
+- The sound is computed to the same accuracy as before, and memory use is unchanged. The same
+  seed can give a different take than in 1.0.20.
+- Update downloads the new engine: about 3 MB on a Mac, 740 MB on Windows, 770 MB on Linux. The
+  models are not downloaded again. The first song after Update can take about a minute longer.
+- The PyTorch engine is unchanged.
+
+**Fewer failed installs on Windows.** Install and Update could stop with "WinError 1314" while
+downloading the Cover model. If you saw that, run **Update** once more.
+
 ## 1.0.20 — 2026-12-15
 
 **Macs make songs about twice as fast**
