@@ -19,7 +19,9 @@ first Update after a launcher change can run the old steps.
 - The sound is computed to the same accuracy as before, and memory use is unchanged. The same
   seed can give a different take than in 1.0.20.
 - Update downloads the new engine: about 3 MB on a Mac, 740 MB on Windows, 770 MB on Linux. The
-  models are not downloaded again. The first song after Update can take about a minute longer.
+  YuE2 models are not downloaded again. Coming from a version before 1.0.18, Update also fetches
+  a newer model for Cover, about 2.5 GB, once. The first song after Update can take about a
+  minute longer.
 - The PyTorch engine is unchanged.
 
 **Fewer failed installs on Windows.** Install and Update could stop with "WinError 1314" while
