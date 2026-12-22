@@ -8,6 +8,33 @@ feature listed here is missing): quit Pinokio completely, open it again, and cli
 once more.  Pinokio keeps the update steps it loaded at launch until it is restarted, so the
 first Update after a launcher change can run the old steps.
 
+## 1.0.23 — 2026-12-22
+
+**The Windows GGUF engine brings its own Visual C++ runtime**
+
+- yue2.cpp's programs need Microsoft's Visual C++ runtime (`msvcp140.dll`, `vcruntime140.dll`,
+  `vcomp140.dll`). The Windows engine package now includes them, so it no longer depends on
+  them being installed on the PC. Most Pinokio installs already found them, so for most people
+  nothing changes.
+- Update keeps the engine files you already have (same version), so nothing is downloaded. If
+  the GGUF engine never started for you on Windows, with an error about a missing
+  `msvcp140.dll` or `vcruntime140.dll`: delete the folder `app\bin\yue2cpp` inside the
+  YUE2 // GROOVE folder in Pinokio and click **Update** again. It downloads the new package,
+  about 740 MB.
+- When the GGUF engine fails, its last lines are kept with the error, so a memory problem is
+  easier to tell apart from a damaged model file. If GitHub's API can't be reached, the engine
+  download falls back to the release that first carried the current build.
+- Songs sound the same; the engine build and the models are unchanged.
+
+## 1.0.22 — 2026-12-18
+
+**Clearer records of how a song was rendered**
+
+- On a small graphics card a long song is rendered in parts, and a part can fall back to the
+  earlier solver by itself. A song's `config.json` now says how many parts there were and how
+  many fell back, and the library shows a fallback when there was one.
+- Songs sound the same and take the same time as with 1.0.21. Nothing is downloaded again.
+
 ## 1.0.21 — 2026-12-17
 
 **Songs take about half the time with the GGUF engine**
